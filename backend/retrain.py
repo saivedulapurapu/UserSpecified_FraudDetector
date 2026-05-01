@@ -7,10 +7,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from sklearn.ensemble import RandomForestClassifier
 from utils.features import extractFeatures
 import numpy as np
-from config import dataPath, modelPath
+from config import dataPath, modelPath, dbFeedback
 
 def retrainModel():
-    d = pd.read_csv('../' + dataPath)
+    d = pd.read_csv(dataPath)
 
     if 'trans_date_trans_time' in d.columns:
         d['datetime'] = pd.to_datetime(d['trans_date_trans_time'])
@@ -24,7 +24,7 @@ def retrainModel():
     d_normal = d.copy()
 
     try:
-        conn = sqlite3.connect('transaction_feedback.db')
+        conn = sqlite3.connect(dbFeedback)
         c = conn.cursor()
         c.execute('SELECT cc_num, amt, hour, minute, second, action FROM transaction_feedback')
         rows = c.fetchall()
@@ -64,7 +64,7 @@ def retrainModel():
     m.fit(X, y)
 
     os.makedirs('models', exist_ok=True)
-    with open('../' + modelPath, 'wb') as f:
+    with open(modelPath, 'wb') as f:
         pickle.dump(m, f)
     
     return True

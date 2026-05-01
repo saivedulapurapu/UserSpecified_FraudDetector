@@ -1,12 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
 
-# Large files skipped (GitHub 100MB limit)
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Data and Models
+*.db
+*.sqlite
+*.sqlite3
+*.pkl
+*.csv
 creditcard.csv
 local_outlier_factor.pkl
-
-# Large files skipped (GitHub 100MB limit)
-creditcard.csv
-local_outlier_factor.pkl
-
-# Large files skipped (GitHub 100MB limit)
-creditcard.csv
-local_outlier_factor.pkl
+legacy_isolation_forest.pkl
+legacy_local_outlier_factor.pkl

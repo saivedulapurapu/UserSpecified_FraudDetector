@@ -1,7 +1,10 @@
 import sqlite3
 from datetime import datetime
 
-db = 'transaction_history.db'
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+from config import dbHistory as db
 
 def initHistoryDb():
     conn = sqlite3.connect(db)

@@ -1,7 +1,11 @@
 import sqlite3
 
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+from config import dbFeedback as db_path
+
 def initFeedbackDb():
-    db_path = 'transaction_feedback.db'
     conn = sqlite3.connect(db_path)
     c = conn.cursor()
     c.execute('''
@@ -20,7 +24,6 @@ def initFeedbackDb():
     conn.close()
 
 def logFeedback(cc_num, amt, hour, minute, second, action):
-    db_path = 'transaction_feedback.db'
     conn = sqlite3.connect(db_path)
     c = conn.cursor()
     c.execute('''

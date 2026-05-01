@@ -20,7 +20,7 @@ app = FastAPI()
 initFeedbackDb()
 initHistoryDb()
 
-model_file = '../' + modelPath
+model_file = modelPath
 with open(model_file, 'rb') as f:
     model = pickle.load(f)
 

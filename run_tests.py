@@ -7,8 +7,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 # Assume backend is running on localhost:8000
 
+from config import dbUserProfiles
+
 # Get a sample user from DB
-conn = sqlite3.connect('user_profiles.db')
+conn = sqlite3.connect(dbUserProfiles)
 cursor = conn.cursor()
 cursor.execute('SELECT cc_num, avg_amount, frequent_time FROM user_profiles LIMIT 1')
 row = cursor.fetchone()

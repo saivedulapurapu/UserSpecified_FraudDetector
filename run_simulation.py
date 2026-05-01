@@ -3,7 +3,7 @@ import sqlite3
 import os
 from datetime import datetime
 
-from config import dataPath
+from config import dataPath, dbUserProfiles
 
 d = pd.read_csv(dataPath)
 
@@ -32,7 +32,7 @@ def calc_age(dob):
 d = parseTime(d)
 grp = d.groupby('cc_num')
 
-conn = sqlite3.connect('user_profiles.db')
+conn = sqlite3.connect(dbUserProfiles)
 c = conn.cursor()
 
 c.execute("PRAGMA table_info(user_profiles)")

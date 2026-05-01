@@ -1,10 +1,12 @@
 import sqlite3
 import pandas as pd
 
-d = pd.read_csv('data/creditcard.csv')
+from config import dataPath, dbUserProfiles
+
+d = pd.read_csv(dataPath)
 d['cc_num'] = d['cc_num'].astype(str)
 
-conn = sqlite3.connect('user_profiles.db')
+conn = sqlite3.connect(dbUserProfiles)
 up = pd.read_sql_query("SELECT * FROM user_profiles", conn)
 conn.close()
 up['cc_num'] = up['cc_num'].astype(str)

@@ -1,8 +1,13 @@
 import sqlite3
 import math
 
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+from config import dbUserProfiles
+
 def validateCreditCard(cc_num):
-    conn = sqlite3.connect('user_profiles.db')
+    conn = sqlite3.connect(dbUserProfiles)
     cursor = conn.cursor()
     cursor.execute('SELECT cc_num FROM user_profiles WHERE cc_num = ?', (str(cc_num),))
     res = cursor.fetchone()
@@ -10,7 +15,7 @@ def validateCreditCard(cc_num):
     return res is not None
 
 def getUserBaseline(cc_num):
-    conn = sqlite3.connect('user_profiles.db')
+    conn = sqlite3.connect(dbUserProfiles)
     cursor = conn.cursor()
     cursor.execute('SELECT avg_amount, frequent_time, merchant, first_name, last_name, gender, age FROM user_profiles WHERE cc_num = ?', (str(cc_num),))
     row = cursor.fetchone()
